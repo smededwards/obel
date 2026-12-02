@@ -47,6 +47,7 @@
 
 		.wp-block-post-title {
 			margin-block: 0;
+			font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
 		}
 
 		.wp-block-post-date {
