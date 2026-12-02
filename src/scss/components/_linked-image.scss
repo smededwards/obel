@@ -32,8 +32,8 @@
 	&:has(> a:focus-visible) {
 		@include focus.ring;
 
-		> a {
-			outline: none;
+		> a:focus-visible {
+			@include focus.ring;
 		}
 	}
 }

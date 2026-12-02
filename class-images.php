@@ -123,6 +123,7 @@ final class Images {
 		$tags->set_attribute( 'sizes', $sizes );
 		$tags->set_attribute( 'width', $dimensions['width'] );
 		$tags->set_attribute( 'height', $dimensions['height'] );
+		$tags->set_attribute( 'loading', 'lazy' );
 		$light_src = $tags->get_attribute( 'src' );
 		if ( $light_src && str_ends_with( $light_src, '-light.svg' ) ) {
 			$tags->set_attribute( 'data-obel-adaptive-light', $light_src );

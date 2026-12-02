@@ -41,7 +41,7 @@
 
 .home-intro {
 	max-width: 850px;
-	padding-block: clamp(3rem, 9vw, 7rem);
+	padding-block: clamp(3rem, 9vw, 7rem) 4rem;
 
 	h1 {
 		margin-block: 1rem 1.5rem;
@@ -62,9 +62,13 @@
 		text-transform: uppercase;
 	}
 
+	.section-link a {
+		padding-inline: 0 0.5rem;
+	}
+
 	@media (max-width: breakpoints.$medium) {
 		& {
-			padding-block: 2rem 4rem;
+			padding-block: 2rem;
 		}
 	}
 }

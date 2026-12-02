@@ -1,5 +1,13 @@
 @use "../foundations/breakpoints" as breakpoints;
+@use "../utilities/focus";
 @use "../utilities/motion";
+
+.wp-block-navigation__responsive-close:focus,
+.wp-block-navigation__responsive-close:focus-visible {
+	@include focus.ring;
+	outline: 3px solid var(--obel-accent) !important;
+	outline-offset: 5px;
+}
 
 .site-nav {
 	&__list {
@@ -64,6 +72,10 @@
 
 			&:hover {
 				color: var(--obel-accent);
+			}
+
+			&:focus-visible {
+				@include focus.ring;
 			}
 
 			@include motion.enabled {
@@ -141,6 +153,11 @@
 				flex: 1;
 				max-width: none;
 				margin: 0;
+
+				&:focus,
+				&:focus-visible {
+					@include focus.ring;
+				}
 			}
 
 			.wp-block-navigation__responsive-dialog {
@@ -188,6 +205,14 @@
 
 				&:hover {
 					color: var(--obel-accent);
+				}
+
+				&:focus-visible {
+					@include focus.ring;
+				}
+
+				&:focus {
+					@include focus.ring;
 				}
 
 				@include motion.enabled {

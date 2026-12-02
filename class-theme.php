@@ -19,14 +19,25 @@ final class Theme {
 	public function register(): void {
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'wp_head', array( $this, 'theme_color' ), 1 );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_assets' ) );
 		add_filter( 'wp_preload_resources', array( $this, 'preload_fonts' ) );
 		add_filter( 'aeon_seo_person_schema', array( $this, 'person_schema' ) );
 		add_filter( 'wp_robots', array( $this, 'noindex_taxonomy_archives' ), 100 );
 		add_filter( 'wp_sitemaps_taxonomies', array( $this, 'exclude_taxonomies_from_sitemap' ) );
 		add_filter( 'render_block_core/button', array( $this, 'colour_toggle' ), 10, 2 );
+		add_filter( 'render_block_core/site-logo', array( $this, 'site_logo_dimensions' ), 10, 2 );
 		add_filter( 'render_block_core/post-excerpt', array( $this, 'work_card_read_more' ), 10, 3 );
 		add_filter( 'render_block_core/post-navigation-link', array( $this, 'post_navigation_link' ), 10, 2 );
+	}
+
+	/**
+	 * Declare the browser chrome colour used by the light default theme.
+	 *
+	 * @return void
+	 */
+	public function theme_color(): void {
+		printf( '<meta name="theme-color" content="%s">' . "\n", esc_attr( '#FFFFFF' ) );
 	}
 
 	/**
@@ -243,6 +254,24 @@ final class Theme {
 			$tags->set_attribute( 'aria-pressed', 'false' );
 			$tags->set_attribute( 'aria-label', __( 'Toggle Colour Mode', 'obel' ) );
 		}
+		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Add explicit dimensions to the adaptive site logo.
+	 *
+	 * @param string $content Rendered site logo markup.
+	 * @return string Site logo markup with stable dimensions.
+	 */
+	public function site_logo_dimensions( string $content ): string {
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag( 'IMG' ) ) {
+			return $content;
+		}
+
+		$tags->set_attribute( 'width', '44' );
+		$tags->set_attribute( 'height', '54' );
+
 		return $tags->get_updated_html();
 	}
 
