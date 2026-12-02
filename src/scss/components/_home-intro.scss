@@ -70,22 +70,26 @@
 }
 
 @media (max-width: breakpoints.$large) {
-	.wp-site-blocks:has(.home-intro)::before {
-		aspect-ratio: 245 / 256;
-		background-position: center top;
-		background-size: 100% 100%;
-		height: auto;
-		left: 50%;
-		right: auto;
-		top: -4rem;
-		transform: translateX(-50%);
-		width: clamp(240px, 85vw, 520px);
+	.wp-site-blocks:has(.home-intro) {
+		&::before {
+			aspect-ratio: 245 / 256;
+			background-position: center top;
+			background-size: 100% 100%;
+			height: auto;
+			left: 50%;
+			right: auto;
+			top: -4rem;
+			transform: translateX(-50%);
+			width: clamp(240px, 85vw, 520px);
+		}
 	}
 }
 
 @include motion.enabled {
-	.wp-site-blocks:has(.home-intro)::before {
-		animation: obel-home-mark-fade-in 700ms ease-out both;
+	.wp-site-blocks:has(.home-intro) {
+		&::before {
+			animation: obel-home-mark-fade-in 700ms ease-out both;
+		}
 	}
 
 	@keyframes obel-home-mark-fade-in {

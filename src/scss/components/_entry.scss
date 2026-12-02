@@ -210,8 +210,10 @@
 				content: none;
 			}
 
-			.entry__navigation-link::before {
-				content: "←";
+			.entry__navigation-link {
+				&::before {
+					content: "←";
+				}
 			}
 		}
 
@@ -224,8 +226,10 @@
 				content: none;
 			}
 
-			.entry__navigation-link::after {
-				content: "→";
+			.entry__navigation-link {
+				&::after {
+					content: "→";
+				}
 			}
 		}
 
@@ -270,14 +274,18 @@
 			}
 
 			.entry__navigation-item--previous {
-				.entry__navigation-link::before {
-					content: "←";
+				.entry__navigation-link {
+					&::before {
+						content: "←";
+					}
 				}
 			}
 
 			.entry__navigation-item--next {
-				.entry__navigation-link::after {
-					content: "→";
+				.entry__navigation-link {
+					&::after {
+						content: "→";
+					}
 				}
 			}
 		}

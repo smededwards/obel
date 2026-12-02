@@ -134,8 +134,10 @@
 		}
 
 		@include motion.enabled {
-			.wp-block-navigation-item__content::after {
-				transition: transform 160ms ease;
+			.wp-block-navigation-item__content {
+				&::after {
+					transition: transform 160ms ease;
+				}
 			}
 		}
 
@@ -176,9 +178,11 @@
 				line-height: 1.25;
 				text-align: center;
 
-				.wp-block-navigation-item__content::after {
-					animation: none;
-					content: none;
+				.wp-block-navigation-item__content {
+					&::after {
+						animation: none;
+						content: none;
+					}
 				}
 			}
 
