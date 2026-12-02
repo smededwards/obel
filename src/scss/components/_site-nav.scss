@@ -61,6 +61,13 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 
+		.wp-block-navigation__responsive-close:focus,
+		.wp-block-navigation__responsive-close:focus-visible {
+			@include focus.ring;
+			outline: 3px solid var(--obel-accent) !important;
+			outline-offset: 5px;
+		}
+
 		.wp-block-navigation__responsive-container-open {
 			min-height: 44px;
 			min-width: 44px;
@@ -138,8 +145,10 @@
 		}
 
 		@include motion.enabled {
-			.wp-block-navigation-item__content::after {
-				transition: transform 160ms ease;
+			.wp-block-navigation-item__content {
+				&::after {
+					transition: transform 160ms ease;
+				}
 			}
 		}
 
@@ -185,9 +194,11 @@
 				line-height: 1.25;
 				text-align: center;
 
-				.wp-block-navigation-item__content::after {
-					animation: none;
-					content: none;
+				.wp-block-navigation-item__content {
+					&::after {
+						animation: none;
+						content: none;
+					}
 				}
 			}
 

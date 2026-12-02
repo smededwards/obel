@@ -68,9 +68,11 @@ pre {
 	font-family: "Noto Mono", monospace;
 }
 
-ul.wp-block-list,
-ol.wp-block-list {
-	padding-inline-start: 1em;
+ul,
+ol {
+	&.wp-block-list {
+		padding-inline-start: 1em;
+	}
 }
 
 pre {
