@@ -92,15 +92,17 @@
 			display: block;
 		}
 
-		.wp-block-column .wp-block-image {
-			margin: 0;
-			width: 100%;
-		}
+		.wp-block-column {
+			.wp-block-image {
+				margin: 0;
+				width: 100%;
 
-		.wp-block-column .wp-block-image img {
-			width: 100%;
+				img {
+					width: 100%;
 
-			display: block;
+					display: block;
+				}
+			}
 		}
 
 		h2 {
@@ -200,20 +202,16 @@
 			display: block;
 		}
 
-		.entry__navigation-item--previous .entry__navigation-link::before {
-			content: "←";
-		}
-
-		.entry__navigation-item--next .entry__navigation-link::after {
-			content: "→";
-		}
-
 		.entry__navigation-item--previous {
 			grid-column: 1;
 			justify-self: start;
 
 			&::before {
 				content: none;
+			}
+
+			.entry__navigation-link::before {
+				content: "←";
 			}
 		}
 
@@ -224,6 +222,10 @@
 
 			&::before {
 				content: none;
+			}
+
+			.entry__navigation-link::after {
+				content: "→";
 			}
 		}
 
@@ -267,12 +269,16 @@
 				}
 			}
 
-			.entry__navigation-item--previous .entry__navigation-link::before {
-				content: "←";
+			.entry__navigation-item--previous {
+				.entry__navigation-link::before {
+					content: "←";
+				}
 			}
 
-			.entry__navigation-item--next .entry__navigation-link::after {
-				content: "→";
+			.entry__navigation-item--next {
+				.entry__navigation-link::after {
+					content: "→";
+				}
 			}
 		}
 	}

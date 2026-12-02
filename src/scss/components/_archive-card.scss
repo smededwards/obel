@@ -1,11 +1,15 @@
 @use "../foundations/breakpoints" as breakpoints;
 @use "../utilities/action-link";
 
-.wp-block-post-template .wp-block-post-title a {
-	min-height: 44px;
-	padding-block: 0.5rem;
+.wp-block-post-template {
+	.wp-block-post-title {
+		a {
+			min-height: 44px;
+			padding-block: 0.5rem;
 
-	display: inline-block;
+			display: inline-block;
+		}
+	}
 }
 
 .archive-card {

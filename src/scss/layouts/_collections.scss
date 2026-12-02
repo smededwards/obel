@@ -1,4 +1,6 @@
-.collection-grid > li,
-.archive-list > li {
-	margin-block-start: 0;
+.collection-grid,
+.archive-list {
+	> li {
+		margin-block-start: 0;
+	}
 }

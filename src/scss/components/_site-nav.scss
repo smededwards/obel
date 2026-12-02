@@ -1,4 +1,5 @@
 @use "../foundations/breakpoints" as breakpoints;
+@use "../utilities/focus";
 @use "../utilities/motion";
 
 .site-nav {
@@ -52,6 +53,13 @@
 		font-weight: 700;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
+
+		.wp-block-navigation__responsive-close:focus,
+		.wp-block-navigation__responsive-close:focus-visible {
+			@include focus.ring;
+			outline: 3px solid var(--obel-accent) !important;
+			outline-offset: 5px;
+		}
 
 		.wp-block-navigation__responsive-container-open {
 			min-height: 44px;
